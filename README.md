@@ -41,3 +41,8 @@ This project is built completely on the frontend. No data is sent to a server, w
 ### How it Works
 1. The user types text into the input field or changes a color.
 2. An event listener captures the change and triggers the `generateQR()` function.
+
+3. The function uses the `qrcode` library to render a Canvas element.
+4. The Canvas is displayed to the user.
+5. When the user clicks download, the browser converts the Canvas into a base64 PNG URL and triggers a virtual download link.
+6. When the user clicks copy, the Canvas is converted to a Blob and written to the system clipboard using the Clipboard API.
