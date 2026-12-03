@@ -81,3 +81,11 @@ To run this project locally, follow these steps:
 - [ ] **SVG Download:** Add an option to download the QR code as a scalable vector graphic instead of a raster PNG.
 - [ ] **History Tracking:** Save a history of previously generated QR codes using LocalStorage.
 - [ ] **Error Correction Level:** Allow advanced users to adjust the error correction level of the QR code for better scanning in poor conditions.
+
+
+## License
+
+Distributed under the MIT License.
+
+---
+*Built with extreme attention to detail.*
