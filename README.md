@@ -13,3 +13,6 @@ A high performance, feature rich web application designed to generate customizab
 - **Live Generation:** The QR code updates in real time as you type. There is no submit button, providing an instant user experience.
 - **Color Customization:** Users can fully customize the foreground color of the QR code and the background color.
 - **Preset Colors:** Quick access buttons for popular color combinations.
+- **Size Selection:** Users can choose from multiple resolution options, from small to extra large.
+- **Download as PNG:** A one click download button allows the user to save the high quality QR code directly to their device.
+- **Copy to Clipboard:** Users can copy the generated QR code image directly to their clipboard.
