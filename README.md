@@ -32,3 +32,12 @@ A high performance, feature rich web application designed to generate customizab
 - **Styling:** Tailwind CSS
 - **Language:** TypeScript
 - **QR Engine:** qrcode (NPM package)
+
+
+## Technical Architecture
+
+This project is built completely on the frontend. No data is sent to a server, which means the generation is instant and completely private.
+
+### How it Works
+1. The user types text into the input field or changes a color.
+2. An event listener captures the change and triggers the `generateQR()` function.
