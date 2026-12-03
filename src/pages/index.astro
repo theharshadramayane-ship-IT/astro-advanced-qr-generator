@@ -5,44 +5,41 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Home">
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-700">
 		
-		<!-- Left Side: Input Form -->
 		<div class="p-8 space-y-6">
 			<h2 class="text-2xl font-bold border-b border-gray-700 pb-3 mb-4">Configuration</h2>
 			
-			<!-- Text Input -->
 			<div>
 				<label for="qr-text" class="block text-sm font-medium text-gray-400 mb-2">Enter Text or URL</label>
 				<textarea 
 					id="qr-text" 
 					rows="3" 
+					aria-label="Enter text to generate QR code"
 					placeholder="https://example.com"
 					class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
 				></textarea>
 				<p id="error-message" class="text-red-400 text-sm mt-1 hidden"></p>
 			</div>
 
-			<!-- Color Customization -->
 			<div class="grid grid-cols-2 gap-4">
 				<div>
 					<label for="qr-color" class="block text-sm font-medium text-gray-400 mb-2">QR Color</label>
 					<div class="flex items-center gap-2 bg-gray-700 p-2 rounded-lg border border-gray-600">
-						<input type="color" id="qr-color" value="#3b82f6" class="h-8 w-8 rounded cursor-pointer bg-transparent border-0">
+						<input type="color" id="qr-color" aria-label="Select QR code color" value="#3b82f6" class="h-8 w-8 rounded cursor-pointer bg-transparent border-0">
 						<span id="qr-color-value" class="text-sm font-mono">#3b82f6</span>
 					</div>
 				</div>
 				<div>
 					<label for="bg-color" class="block text-sm font-medium text-gray-400 mb-2">Background</label>
 					<div class="flex items-center gap-2 bg-gray-700 p-2 rounded-lg border border-gray-600">
-						<input type="color" id="bg-color" value="#ffffff" class="h-8 w-8 rounded cursor-pointer bg-transparent border-0">
+						<input type="color" id="bg-color" aria-label="Select background color" value="#ffffff" class="h-8 w-8 rounded cursor-pointer bg-transparent border-0">
 						<span id="bg-color-value" class="text-sm font-mono">#ffffff</span>
 					</div>
 				</div>
 			</div>
 
-			<!-- Size Selection -->
 			<div>
 				<label for="qr-size" class="block text-sm font-medium text-gray-400 mb-2">QR Size (px)</label>
-				<select id="qr-size" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+				<select id="qr-size" aria-label="Select QR code size" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
 					<option value="200">Small (200x200)</option>
 					<option value="300" selected>Medium (300x300)</option>
 					<option value="400">Large (400x400)</option>
@@ -51,7 +48,6 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 		</div>
 
-		<!-- Right Side: Preview & Download -->
 		<div class="bg-gray-900/50 p-8 flex flex-col items-center justify-center min-h-[400px] border-t md:border-t-0 md:border-l border-gray-700">
 			<div id="qr-preview-container" class="bg-white p-4 rounded-xl shadow-lg mb-6 flex items-center justify-center min-w-[250px] min-h-[250px] overflow-hidden">
 				<span id="qr-placeholder" class="text-gray-400 text-sm text-center">Enter text to generate QR code</span>
@@ -81,7 +77,6 @@ import Layout from '../layouts/Layout.astro';
 <script>
 	import QRCode from 'qrcode';
 
-	// --- Elements ---
 	const textInput = document.getElementById('qr-text') as HTMLTextAreaElement;
 	const colorInput = document.getElementById('qr-color') as HTMLInputElement;
 	const bgColorInput = document.getElementById('bg-color') as HTMLInputElement;
@@ -95,7 +90,6 @@ import Layout from '../layouts/Layout.astro';
 	const colorValueText = document.getElementById('qr-color-value') as HTMLSpanElement;
 	const bgColorValueText = document.getElementById('bg-color-value') as HTMLSpanElement;
 
-	// --- Logic ---
 	function generateQR() {
 		const text = textInput.value.trim();
 		
@@ -111,7 +105,6 @@ import Layout from '../layouts/Layout.astro';
 			return;
 		}
 
-		// QR codes have a data limit. Check if text is too long.
 		if (text.length > 1000) {
 			errorMsg.textContent = "Text is too long for a QR code. Please reduce the characters.";
 			errorMsg.classList.remove('hidden');
@@ -144,13 +137,11 @@ import Layout from '../layouts/Layout.astro';
 		});
 	}
 
-	// --- Event Listeners ---
 	textInput.addEventListener('input', generateQR);
 	colorInput.addEventListener('input', generateQR);
 	bgColorInput.addEventListener('input', generateQR);
 	sizeSelect.addEventListener('change', generateQR);
 
-	// --- Download Logic ---
 	downloadBtn.addEventListener('click', () => {
 		if (!canvas.classList.contains('hidden')) {
 			const link = document.createElement('a');
@@ -160,19 +151,15 @@ import Layout from '../layouts/Layout.astro';
 		}
 	});
 
-	// --- Copy to Clipboard Logic ---
 	copyBtn.addEventListener('click', async () => {
 		if (!canvas.classList.contains('hidden')) {
 			try {
-				// Convert canvas to blob
 				canvas.toBlob(async (blob) => {
 					if (blob) {
-						// Copy image blob to clipboard
 						await navigator.clipboard.write([
 							new ClipboardItem({ 'image/png': blob })
 						]);
 						
-						// Temporary feedback
 						const originalText = copyBtn.innerHTML;
 						copyBtn.innerHTML = '✓ Copied!';
 						copyBtn.classList.add('text-green-400');
@@ -189,6 +176,5 @@ import Layout from '../layouts/Layout.astro';
 		}
 	});
 
-	// Initial call
 	generateQR();
 </script>
