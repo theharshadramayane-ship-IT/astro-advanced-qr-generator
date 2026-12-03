@@ -63,3 +63,13 @@ astro-advanced-qr-generator/
 │   └── styles/
 │       └── global.css      # Tailwind configuration
 └── astro.config.mjs        # Astro configuration
+
+
+## Getting Started
+
+To run this project locally, follow these steps:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/theharshadramayane-ship-IT/astro-advanced-qr-generator.git
+   
