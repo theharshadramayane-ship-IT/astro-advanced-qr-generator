@@ -7,3 +7,9 @@ A high performance, feature rich web application designed to generate customizab
 ![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+## Core Features
+
+- **Live Generation:** The QR code updates in real time as you type. There is no submit button, providing an instant user experience.
+- **Color Customization:** Users can fully customize the foreground color of the QR code and the background color.
+- **Preset Colors:** Quick access buttons for popular color combinations.
