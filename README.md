@@ -16,3 +16,11 @@ A high performance, feature rich web application designed to generate customizab
 - **Size Selection:** Users can choose from multiple resolution options, from small to extra large.
 - **Download as PNG:** A one click download button allows the user to save the high quality QR code directly to their device.
 - **Copy to Clipboard:** Users can copy the generated QR code image directly to their clipboard.
+
+
+### Advanced Features
+
+- **Keyboard Shortcuts:** Support for `Ctrl + S` to quickly download the generated QR code.
+- **Toast Notifications:** Beautiful UI feedback for successful actions.
+- **PWA Ready:** Includes a manifest file for mobile home screen installation.
+- **Error Handling:** The application intelligently handles empty states and checks if the user input exceeds the maximum capacity of a standard QR code.
