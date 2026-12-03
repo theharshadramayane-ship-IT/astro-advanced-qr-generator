@@ -72,4 +72,12 @@ To run this project locally, follow these steps:
 1. Clone the repository:
    ```bash
    git clone https://github.com/theharshadramayane-ship-IT/astro-advanced-qr-generator.git
+
+
    
+## Future Roadmap
+
+- [ ] **Logo Integration:** Allow users to embed a small logo or image in the center of the QR code.
+- [ ] **SVG Download:** Add an option to download the QR code as a scalable vector graphic instead of a raster PNG.
+- [ ] **History Tracking:** Save a history of previously generated QR codes using LocalStorage.
+- [ ] **Error Correction Level:** Allow advanced users to adjust the error correction level of the QR code for better scanning in poor conditions.
