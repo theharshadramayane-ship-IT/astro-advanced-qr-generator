@@ -46,3 +46,20 @@ This project is built completely on the frontend. No data is sent to a server, w
 4. The Canvas is displayed to the user.
 5. When the user clicks download, the browser converts the Canvas into a base64 PNG URL and triggers a virtual download link.
 6. When the user clicks copy, the Canvas is converted to a Blob and written to the system clipboard using the Clipboard API.
+
+
+## Project Structure
+
+```text
+astro-advanced-qr-generator/
+├── public/
+│   ├── favicon.svg         # Custom site icon
+│   └── manifest.json       # PWA configuration
+├── src/
+│   ├── layouts/
+│   │   └── Layout.astro    # Base HTML shell and SEO configuration
+│   ├── pages/
+│   │   └── index.astro     # Main application logic, UI, and event listeners
+│   └── styles/
+│       └── global.css      # Tailwind configuration
+└── astro.config.mjs        # Astro configuration
