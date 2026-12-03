@@ -5,11 +5,16 @@ import Layout from '../layouts/Layout.astro';
 <Layout title="Home">
 	<div class="grid grid-cols-1 md:grid-cols-2 gap-8 bg-gray-800 rounded-2xl shadow-2xl overflow-hidden border border-gray-700">
 		
+		<!-- Left Side: Input Form -->
 		<div class="p-8 space-y-6">
 			<h2 class="text-2xl font-bold border-b border-gray-700 pb-3 mb-4">Configuration</h2>
 			
+			<!-- Text Input -->
 			<div>
-				<label for="qr-text" class="block text-sm font-medium text-gray-400 mb-2">Enter Text or URL</label>
+				<div class="flex justify-between items-center mb-2">
+					<label for="qr-text" class="block text-sm font-medium text-gray-400">Enter Text or URL</label>
+					<button id="clear-btn" class="text-xs text-gray-500 hover:text-red-400 transition-colors hidden" aria-label="Clear text input">Clear</button>
+				</div>
 				<textarea 
 					id="qr-text" 
 					rows="3" 
@@ -20,6 +25,7 @@ import Layout from '../layouts/Layout.astro';
 				<p id="error-message" class="text-red-400 text-sm mt-1 hidden"></p>
 			</div>
 
+			<!-- Color Customization -->
 			<div class="grid grid-cols-2 gap-4">
 				<div>
 					<label for="qr-color" class="block text-sm font-medium text-gray-400 mb-2">QR Color</label>
@@ -37,6 +43,16 @@ import Layout from '../layouts/Layout.astro';
 				</div>
 			</div>
 
+			<!-- Preset Colors -->
+			<div class="flex gap-2 mt-2">
+				<button class="preset-color w-6 h-6 rounded-full bg-black border border-gray-500" data-color="#000000" aria-label="Black"></button>
+				<button class="preset-color w-6 h-6 rounded-full bg-blue-600 border border-gray-500" data-color="#2563eb" aria-label="Blue"></button>
+				<button class="preset-color w-6 h-6 rounded-full bg-red-600 border border-gray-500" data-color="#dc2626" aria-label="Red"></button>
+				<button class="preset-color w-6 h-6 rounded-full bg-green-600 border border-gray-500" data-color="#16a34a" aria-label="Green"></button>
+				<button class="preset-color w-6 h-6 rounded-full bg-purple-600 border border-gray-500" data-color="#9333ea" aria-label="Purple"></button>
+			</div>
+
+			<!-- Size Selection -->
 			<div>
 				<label for="qr-size" class="block text-sm font-medium text-gray-400 mb-2">QR Size (px)</label>
 				<select id="qr-size" aria-label="Select QR code size" class="w-full bg-gray-700 border border-gray-600 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -48,6 +64,7 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 		</div>
 
+		<!-- Right Side: Preview & Download -->
 		<div class="bg-gray-900/50 p-8 flex flex-col items-center justify-center min-h-[400px] border-t md:border-t-0 md:border-l border-gray-700">
 			<div id="qr-preview-container" class="bg-white p-4 rounded-xl shadow-lg mb-6 flex items-center justify-center min-w-[250px] min-h-[250px] overflow-hidden">
 				<span id="qr-placeholder" class="text-gray-400 text-sm text-center">Enter text to generate QR code</span>
@@ -72,11 +89,17 @@ import Layout from '../layouts/Layout.astro';
 			</div>
 		</div>
 	</div>
+
+	<!-- Toast Notification -->
+	<div id="toast" class="fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-green-600 text-white px-6 py-3 rounded-lg shadow-2xl transition-opacity opacity-0 pointer-events-none z-50">
+		Action successful!
+	</div>
 </Layout>
 
 <script>
 	import QRCode from 'qrcode';
 
+	// --- Elements ---
 	const textInput = document.getElementById('qr-text') as HTMLTextAreaElement;
 	const colorInput = document.getElementById('qr-color') as HTMLInputElement;
 	const bgColorInput = document.getElementById('bg-color') as HTMLInputElement;
@@ -86,9 +109,20 @@ import Layout from '../layouts/Layout.astro';
 	const downloadBtn = document.getElementById('download-png-btn') as HTMLButtonElement;
 	const copyBtn = document.getElementById('copy-btn') as HTMLButtonElement;
 	const errorMsg = document.getElementById('error-message') as HTMLParagraphElement;
+	const clearBtn = document.getElementById('clear-btn') as HTMLButtonElement;
 	
 	const colorValueText = document.getElementById('qr-color-value') as HTMLSpanElement;
 	const bgColorValueText = document.getElementById('bg-color-value') as HTMLSpanElement;
+
+	// --- Functions ---
+	function showToast(message: string) {
+		const toast = document.getElementById('toast') as HTMLDivElement;
+		toast.textContent = message;
+		toast.classList.remove('opacity-0');
+		setTimeout(() => {
+			toast.classList.add('opacity-0');
+		}, 3000);
+	}
 
 	function generateQR() {
 		const text = textInput.value.trim();
@@ -96,6 +130,13 @@ import Layout from '../layouts/Layout.astro';
 		colorValueText.textContent = colorInput.value;
 		bgColorValueText.textContent = bgColorInput.value;
 		errorMsg.classList.add('hidden');
+
+		// Clear button visibility
+		if (text.length > 0) {
+			clearBtn.classList.remove('hidden');
+		} else {
+			clearBtn.classList.add('hidden');
+		}
 
 		if (!text) {
 			canvas.classList.add('hidden');
@@ -137,20 +178,58 @@ import Layout from '../layouts/Layout.astro';
 		});
 	}
 
+	// --- Event Listeners ---
 	textInput.addEventListener('input', generateQR);
-	colorInput.addEventListener('input', generateQR);
-	bgColorInput.addEventListener('input', generateQR);
 	sizeSelect.addEventListener('change', generateQR);
+	
+	// Optimized Color Listeners
+	let lastColor = colorInput.value;
+	let lastBgColor = bgColorInput.value;
+	
+	colorInput.addEventListener('input', () => {
+		if (colorInput.value !== lastColor) {
+			lastColor = colorInput.value;
+			generateQR();
+		}
+	});
+	
+	bgColorInput.addEventListener('input', () => {
+		if (bgColorInput.value !== lastBgColor) {
+			lastBgColor = bgColorInput.value;
+			generateQR();
+		}
+	});
 
+	// Preset Colors
+	document.querySelectorAll('.preset-color').forEach(btn => {
+		btn.addEventListener('click', (e) => {
+			const color = (e.currentTarget as HTMLButtonElement).getAttribute('data-color');
+			if (color) {
+				colorInput.value = color;
+				generateQR();
+			}
+		});
+	});
+
+	// Clear Button
+	clearBtn.addEventListener('click', () => {
+		textInput.value = '';
+		generateQR();
+		textInput.focus();
+	});
+
+	// Download
 	downloadBtn.addEventListener('click', () => {
 		if (!canvas.classList.contains('hidden')) {
 			const link = document.createElement('a');
 			link.download = 'qrcode.png';
 			link.href = canvas.toDataURL('image/png');
 			link.click();
+			showToast('QR Code downloaded successfully!');
 		}
 	});
 
+	// Copy
 	copyBtn.addEventListener('click', async () => {
 		if (!canvas.classList.contains('hidden')) {
 			try {
@@ -159,14 +238,7 @@ import Layout from '../layouts/Layout.astro';
 						await navigator.clipboard.write([
 							new ClipboardItem({ 'image/png': blob })
 						]);
-						
-						const originalText = copyBtn.innerHTML;
-						copyBtn.innerHTML = '✓ Copied!';
-						copyBtn.classList.add('text-green-400');
-						setTimeout(() => {
-							copyBtn.innerHTML = originalText;
-							copyBtn.classList.remove('text-green-400');
-						}, 2000);
+						showToast('Copied to clipboard!');
 					}
 				}, 'image/png');
 			} catch (err) {
@@ -176,5 +248,16 @@ import Layout from '../layouts/Layout.astro';
 		}
 	});
 
+	// Keyboard Shortcut (Ctrl + S)
+	document.addEventListener('keydown', (e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+			e.preventDefault();
+			if (!downloadBtn.disabled) {
+				downloadBtn.click();
+			}
+		}
+	});
+
+	// Initial call
 	generateQR();
 </script>
