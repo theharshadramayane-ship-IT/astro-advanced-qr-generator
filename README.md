@@ -24,3 +24,11 @@ A high performance, feature rich web application designed to generate customizab
 - **Toast Notifications:** Beautiful UI feedback for successful actions.
 - **PWA Ready:** Includes a manifest file for mobile home screen installation.
 - **Error Handling:** The application intelligently handles empty states and checks if the user input exceeds the maximum capacity of a standard QR code.
+
+
+## Tech Stack
+
+- **Framework:** Astro
+- **Styling:** Tailwind CSS
+- **Language:** TypeScript
+- **QR Engine:** qrcode (NPM package)
